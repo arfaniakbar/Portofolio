@@ -1389,16 +1389,77 @@ html.light .badge-top-right {
 .project-media-wrap {
     position: relative;
     width: 100%;
-    height: 240px;
+    height: auto;
     overflow: hidden;
     background-color: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.project-media-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(9, 13, 22, 0.35) 100%);
+    pointer-events: none;
 }
 
 .project-img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    display: block;
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-placeholder-media {
+    aspect-ratio: 1880 / 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.14), rgba(15, 23, 42, 0.9) 75%);
+}
+
+html.light .project-placeholder-media {
+    background: radial-gradient(circle at 50% 40%, rgba(14, 165, 233, 0.14), rgba(241, 245, 249, 0.95) 75%);
+}
+
+.placeholder-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 1;
+}
+
+.placeholder-icon-ring {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--primary-light);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.15);
+    transition: transform var(--transition-normal);
+}
+
+.project-card:hover .placeholder-icon-ring {
+    transform: scale(1.08);
+}
+
+.placeholder-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.project-badge.badge-soon {
+    border-color: rgba(56, 189, 248, 0.4);
+    color: var(--primary-light);
 }
 
 .project-card:hover .project-img {
@@ -1502,11 +1563,32 @@ html.light .tech-tag {
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--text-heading);
-    transition: color var(--transition-fast);
+    transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.project-link-btn i {
+    transition: transform var(--transition-fast);
 }
 
 .project-link-btn:hover {
     color: var(--primary-light);
+}
+
+.project-link-btn:hover i {
+    transform: translate(2px, -2px);
+}
+
+.project-link-btn.disabled {
+    color: var(--text-muted);
+    cursor: default;
+}
+
+.project-link-btn.disabled:hover {
+    color: var(--text-muted);
+}
+
+.project-link-btn.disabled:hover i {
+    transform: none;
 }
 
 /* --- 10. PENGALAMAN & PENDIDIKAN (TIMELINE) --- */
@@ -2568,7 +2650,7 @@ html.light .form-textarea {
 
     /* Projects Media */
     .project-media-wrap {
-        height: 190px;
+        height: auto;
     }
 
     .project-content {
