@@ -236,8 +236,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const filter = tab.getAttribute('data-filter');
 
       skillCards.forEach((card) => {
-        const category = card.getAttribute('data-category');
-        if (filter === 'all' || category === filter) {
+        const categories = (card.getAttribute('data-category') || '').split(/\s+/);
+        if (filter === 'all' || categories.includes(filter)) {
           card.classList.remove('hidden');
           // subtle re-animate
           card.style.opacity = '0';
