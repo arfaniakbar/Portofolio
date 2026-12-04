@@ -1328,6 +1328,26 @@ html.light .badge-top-right {
     color: #f59e0b;
 }
 
+.phpmyadmin-color {
+    color: #f89c0e;
+}
+
+.ts-color {
+    color: #3178c6;
+}
+
+.supabase-color {
+    color: #3ecf8e;
+}
+
+.antigravity-color {
+    color: #a855f7;
+}
+
+.laragon-color {
+    color: #0e83cd;
+}
+
 .git-color {
     color: #f05032;
 }
